@@ -1,0 +1,8 @@
+{
+  "rotationIndex": 147,
+  "BUSINESS_API_URL": "https://business.facebook.com",
+  "ORIGIN_API_URL": "https://www.facebook.com",
+  "sample": {
+    "graphPrefix": "[NotiBackg"
+  }
+}

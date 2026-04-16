@@ -1,0 +1,27 @@
+{
+  "extension": "Noti Inbox Tools Free",
+  "version": "2.2.0",
+  "manifest": "manifest.json",
+  "decodePipeline": "tools/decode_all_obfuscated.mjs",
+  "decodedStringTable": "tools/decoded_all_strings.json",
+  "entrypoints": {
+    "serviceWorker": { "shipped": "js/background.js", "readable": "js_deob/background.deob.js", "decoder": "_0xb723", "stringCache": "Kvmrxs" },
+    "sidepanel": {
+      "html": "sidepanel.html",
+      "shipped": ["js/utils.js", "js/fb-api.js", "js/message-sender.js", "js/sidepanel.js"],
+      "readable": ["js_deob/utils.deob.js", "js_deob/fb-api.deob.js", "js_deob/message-sender.deob.js", "js_deob/sidepanel.deob.js"],
+      "decoders": { "utils": "_0x1344", "fbApi": "_0x2763", "messageSender": "_0x51ec", "sidepanel": "_0x1570" }
+    }
+  },
+  "network": {
+    "declarativeNetRequest": "rules.json",
+    "hostPermissions": "see manifest.json host_permissions"
+  },
+  "cloneWorkflow": [
+    "Treat js_deob/*.deob.js as the canonical readable source; shipped js/*.js are minified builds.",
+    "Run: node tools/decode_all_obfuscated.mjs then node tools/summarize_decode.mjs",
+    "Use decoded_all_strings.json to replace decoder(idx,key) literals when refactoring.",
+    "Re-implement UI strings and API calls from deob sources; validate against Facebook Graph and cookie behavior at runtime.",
+    "Respect Facebook Terms of Service and intellectual property when producing a derivative work."
+  ]
+}

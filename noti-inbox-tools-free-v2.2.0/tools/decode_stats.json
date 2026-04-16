@@ -1,0 +1,42 @@
+{
+  "background.deob.js": {
+    "rotationIndex": 147,
+    "pairCount": 2153,
+    "decodedKeys": 2153,
+    "errorCount": 349,
+    "errorRate": 16.21,
+    "hasBusinessUrls": true
+  },
+  "utils.deob.js": {
+    "rotationIndex": 0,
+    "pairCount": 311,
+    "decodedKeys": 311,
+    "errorCount": 54,
+    "errorRate": 17.36,
+    "hasBusinessUrls": false
+  },
+  "message-sender.deob.js": {
+    "rotationIndex": 0,
+    "pairCount": 1708,
+    "decodedKeys": 1708,
+    "errorCount": 356,
+    "errorRate": 20.84,
+    "hasBusinessUrls": false
+  },
+  "fb-api.deob.js": {
+    "rotationIndex": 0,
+    "pairCount": 1594,
+    "decodedKeys": 1594,
+    "errorCount": 294,
+    "errorRate": 18.44,
+    "hasBusinessUrls": false
+  },
+  "sidepanel.deob.js": {
+    "rotationIndex": 0,
+    "pairCount": 6649,
+    "decodedKeys": 6649,
+    "errorCount": 1087,
+    "errorRate": 16.35,
+    "hasBusinessUrls": false
+  }
+}

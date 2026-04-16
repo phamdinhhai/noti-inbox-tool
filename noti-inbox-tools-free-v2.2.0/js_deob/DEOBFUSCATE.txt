@@ -1,0 +1,33 @@
+Noti Inbox Tools — partial deobfuscation (2026-03-29)
+=====================================================
+
+Tool used (npm):
+  npx obfuscator-io-deobfuscator@1.0.6 <input.js> -o <output.deob.js>
+
+Outputs in this folder:
+  - utils.deob.js       (same pass; also utils.jd.js from javascript-deobfuscator)
+  - fb-api.deob.js
+  - message-sender.deob.js
+  - sidepanel.deob.js
+  - background.deob.js
+
+What was recovered:
+  - Pretty-printed structure, simplified expressions, some proxy inlining.
+  - Many string literals remain inside rotated arrays + RC4-style decoder at runtime.
+  - obfuscator-io StringRevealer logged: "Unknown reference to string array function".
+
+Other tools tried:
+  - webcrack: string-array decode step hit isolated-vm execution timeout.
+  - javascript-deobfuscator: minor hex/static unpack only.
+  - js-deobfuscator: parse error on original minified source.
+
+Sample identifiers visible in *.deob.js after transformation:
+  background: BUSINESS_API_URL, ORIGIN_API_URL, fetchBusinessInboxPage, fetchPageList,
+              fetchUsersInbox, sendFBMessage, getFBCookie, fetchUserInfo, Facebook, ...
+  message-sender: NotiSender, _sendMessage, offline_threading_id, sendingTimer, ...
+  sidepanel: NotiAPI, NotiSender, fetchBanner, sendingOrder, ...
+
+Next step for full string recovery: run under Chrome debugger or a small Node harness that
+executes the decoder after the string-array rotation IIFE, then dump _0x*(index) results.
+
+Original obfuscated sources are unchanged under ../js/
